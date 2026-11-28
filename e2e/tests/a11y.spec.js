@@ -3,6 +3,9 @@ import AxeBuilder from "@axe-core/playwright";
 import { test, expect, openGame, guess, playSet } from "./helpers.js";
 
 async function scan(page, label) {
+  // Let the reveal stamp's fade-in finish first: mid-animation its text is part-transparent, and axe then
+  // reported a contrast failure at random (fixed 28 Nov 2026).
+  await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => {}))));
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   const found = r.violations.map(v => `${label}: ${v.id} (${v.impact}) ${v.help} → ${v.nodes.slice(0, 3).map(n => n.target.join(" ")).join(" | ")}`);
   expect(found, found.join("\n")).toEqual([]);

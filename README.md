@@ -71,4 +71,4 @@ docs/           Pre-registration, research review, changelog, operations, securi
 Code is MIT. Human-written documents and reports are CC BY 4.0. Raw model outputs are published as data; they are probably not copyrightable, and each provider's terms of service apply.
 
 ## Status
-Round 0 (pilot) ran on 24 October 2026: 180 outputs, all under the frozen protocol. First findings, with every caveat: [docs/rounds/R0.md](docs/rounds/R0.md). The site plays the real stories and records guesses anonymously. It is open to search engines; the launch plan is in [docs/GO_LIVE.md](docs/GO_LIVE.md).
+Round 0 (pilot) ran on 24 October 2026: 180 outputs, all under the frozen protocol. First findings, with every caveat: [docs/rounds/R0.md](docs/rounds/R0.md). Round 1 ran on 28 November 2026 with newer versions of three of the lab models and a new open-weight model: [docs/rounds/R1.md](docs/rounds/R1.md). The site plays the real stories and records guesses anonymously. It is open to search engines; the launch plan is in [docs/GO_LIVE.md](docs/GO_LIVE.md).

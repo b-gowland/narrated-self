@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-28 — Round 1 results
+- **Round 1 note** (`docs/rounds/R1.md`), drafted by Claude at the maintainer's request from the deterministic measures only. Measures computed locally with `tns mask`, `tns analyse` and `tns compare`, because the workflow's last job ran out of time (fixed the same day).
+- **Q3 and Q4 confirmatory from R1, as planned (§3).** The word lists weren't changed or precision-checked before R1, so the Q3 results carry the R0 caveats. The note says so and lists the options for R2.
+- **Not a deviation, but recorded:** Grok 4.7's reported reasoning rose from 402 to 929 tokens an output with the same host and route, which suggests a change in xAI's serving defaults. §8 excludes route, host and protocol changes from drift claims, not reasoning changes, so Grok stays the drift test.
+- **Site moves to Round 1.** The game plays R1 stories (Kimi replaces MiMo on the answer buttons), the Findings page and `llms.txt` report R1 with a link to R0, and the share image is redrawn. R0 had 4 recorded guesses, so little player data is split. Guesses already record their round, and the export now covers R0 and R1.
+- **Chart names come from the round's model config** (`report.round_labels`), so a new model appears under its own name. R1's charts were redrawn from the saved results.
+- **Method review in every round note** (maintainer's rule, 28 Nov): `docs/rounds/README.md`, `CLAUDE.md`, and `R1.md` section 7.
+- **Browser tests:** the accessibility scan waits for animations to finish, which fixes a random contrast failure on the reveal stamp.
+- The protocol (`protocol/`, tag `prereg-v1`) is unchanged.
+
 ## 2026-11-28 — Round runner: pull request before the measures
 - The rerun's model jobs all finished, but the last job ran out of its 30 minutes during the measures and never opened the pull request. It now commits the raw outputs and opens the PR first, then runs masking and the measures with their own 150-minute limit and adds them as a second commit (job limit 180 minutes). Details in `docs/rounds/R1-setup-review.md`.
 

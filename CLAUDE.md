@@ -23,7 +23,8 @@ You are the **engineer**: API runners, logging, measures, quiz data, charts and 
 8. **Do not use model brand names in project branding**, page titles or the repo name. Model names appear only as data labels and quiz answers.
 9. **Wording discipline:** in any text you write for the site or reports, never state or imply a model "feels", "experiences" or "is conscious". Use "portrays", "narrates", "expresses", "claims". Reader reactions describe the reader ("I found this unsettling"), never the model.
 10. Use Australian spelling.
-11. **Keep it low-maintenance:** no servers to look after, few dependencies, every task one command or a scheduled GitHub Action.
+11. **This repo is public.** Strategy, marketing, media and other planning notes belong in the owner's private planning repo, not here. Research method, data and findings stay public.
+12. **Keep it low-maintenance:** no servers to look after, few dependencies, every task one command or a scheduled GitHub Action.
 
 ## Stack
 - Python 3.11+, `uv` for environments
@@ -37,6 +38,7 @@ You are the **engineer**: API runners, logging, measures, quiz data, charts and 
 - Wording and repo QA: `uv run python scripts/qa.py` and the `qa` skill
 
 ## Before you finish any task
+- After a round, write `docs/rounds/R<N>.md` with a method review (see `docs/rounds/README.md`): every flaw the round exposed in the method or set-up, its effect on the findings, the fix, and the status of the previous round's fixes. Never leave a known flaw out of the findings.
 - Run tests. If `site/` changed, run the browser tests too (`cd e2e && npm test`), and add a test for any bug you fix.
 - Confirm no files in `protocol/` changed if `prereg-v1` exists (`git diff prereg-v1 -- protocol/`).
 - Confirm `data/raw/` only gained files.

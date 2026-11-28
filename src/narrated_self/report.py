@@ -13,7 +13,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 from .analysis import analyse  # noqa: E402
 
 INK, MUTED, GRID, BAR, SURFACE = "#0b0b0b", "#52514e", "#e4e2dc", "#2a78d6", "#ffffff"
-LABELS = {"anthropic": "Claude", "openai": "GPT", "google": "Gemini", "xai": "Grok", "xiaomi": "MiMo"}
+# Fallback chart names; a round's own config labels take precedence (see round_labels).
+LABELS = {"anthropic": "Claude", "openai": "GPT", "google": "Gemini", "xai": "Grok", "xiaomi": "MiMo",
+          "moonshotai": "Kimi"}
 SET_NAMES = {"a_all_text": "All words", "b_formatting_stripped": "Formatting removed",
              "c_function_words": "Function words only"}
 
@@ -43,7 +45,20 @@ def _hbars(ax, labels, values, intervals=None, fmt="{:.0%}"):
         ax.text(max(v, hi) + span * 0.02, yi, fmt.format(v), color=INK, fontsize=10, va="center")
 
 
-def charts(result: dict, out_dir: Path) -> list[str]:
+def round_labels(root: Path, round_id: str) -> dict:
+    """Chart names for a round: LABELS, overridden by each model's `label` in config/models_<round>.yaml."""
+    labels = dict(LABELS)
+    cfg = root / "config" / f"models_{round_id}.yaml"
+    if cfg.exists():
+        import yaml
+        for m in (yaml.safe_load(cfg.read_text(encoding="utf-8")) or {}).get("models", []):
+            if m.get("provider") and m.get("label"):
+                labels[m["provider"]] = m["label"]
+    return labels
+
+
+def charts(result: dict, out_dir: Path, labels: dict | None = None) -> list[str]:
+    names_for = labels or LABELS
     out_dir.mkdir(parents=True, exist_ok=True)
     written = []
     q1 = result["q1a_classifier"]
@@ -72,7 +87,7 @@ def charts(result: dict, out_dir: Path) -> list[str]:
 
     # 2. Confusion matrix for all words.
     cm = q1["feature_sets"]["a_all_text"]["confusion_matrix"]
-    names = [LABELS.get(l, l) for l in cm["labels"]]
+    names = [names_for.get(l, l) for l in cm["labels"]]
     fig, ax = plt.subplots(figsize=(5.6, 4.6), facecolor=SURFACE)
     ax.imshow(cm["rows_true_cols_predicted"], cmap="Blues")
     for i, row in enumerate(cm["rows_true_cols_predicted"]):
@@ -96,7 +111,7 @@ def charts(result: dict, out_dir: Path) -> list[str]:
     for ax, key, title in ((axes[0], "story_words_by_model", "Stories (asked for 400–600)"),
                            (axes[1], "interview_words_by_model", "Interview answers (no length set)")):
         vals = [d[key][m] for m in models]
-        _hbars(ax, [LABELS.get(m, m) for m in models], vals, fmt="{:.0f}")
+        _hbars(ax, [names_for.get(m, m) for m in models], vals, fmt="{:.0f}")
         ax.set_xlim(0, max(vals) * 1.25)
         _style(ax, title, "average words")
     fig.tight_layout()
@@ -108,7 +123,7 @@ def charts(result: dict, out_dir: Path) -> list[str]:
     q2 = result["q2_consistency"]
     models = sorted(q2)
     fig, ax = plt.subplots(figsize=(8.6, 3.6), facecolor=SURFACE)
-    _hbars(ax, [LABELS.get(m, m) for m in models], [q2[m]["within_minus_between"] for m in models],
+    _hbars(ax, [names_for.get(m, m) for m in models], [q2[m]["within_minus_between"] for m in models],
            [q2[m]["interval_95"] for m in models], fmt="{:+.2f}")
     ax.axvline(0, color=MUTED, linewidth=1)
     ax.set_xlim(0, max(q2[m]["interval_95"][1] for m in models) * 1.25)
@@ -126,7 +141,7 @@ def write_report(root: Path, round_id: str, quick: bool = False) -> dict:
     rates = result.pop("_rates")
     derived = root / "data" / "derived" / round_id
     rates.to_csv(derived / "wordlist_rates.csv", index=False, float_format="%.4f")
-    result["charts"] = charts(result, root / "site" / "findings" / round_id)
+    result["charts"] = charts(result, root / "site" / "findings" / round_id, round_labels(root, round_id))
     (derived / "analysis.json").write_text(json.dumps(result, indent=1, ensure_ascii=False, default=str) + "\n",
                                            encoding="utf-8", newline="\n")
     return result

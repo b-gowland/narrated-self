@@ -65,7 +65,7 @@ size = 34
 while d.textlength(line, font=franklin(size, "SemiBold")) > max_w:
     size -= 1
 d.text((x0 + 44, band_bottom + 30), line, font=franklin(size, "SemiBold"), fill=INK)
-names = ["CLAUDE", "GPT", "GEMINI", "GROK", "MIMO"]
+names = ["CLAUDE", "GPT", "GEMINI", "GROK", "KIMI"]
 bx, by, bw, bh, gap = x0 + 44, band_bottom + 96, 178, 74, 20
 for name in names:
     d.rectangle([bx + 6, by + 6, bx + bw + 6, by + bh + 6], fill=INK)

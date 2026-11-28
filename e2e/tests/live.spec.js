@@ -24,7 +24,7 @@ test("every view opens on the live site", async ({ page }) => {
 test("share preview, search files and the 404 page are in place", async ({ page, request }) => {
   await page.goto("/");
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", "https://narratedself.airiskpractice.org/og.png");
-  for (const path of ["/og.png", "/robots.txt", "/sitemap.xml", "/llms.txt", "/data/R0.json", "/analytics.js", "/app.js"]) {
+  for (const path of ["/og.png", "/robots.txt", "/sitemap.xml", "/llms.txt", "/data/R1.json", "/analytics.js", "/app.js"]) {
     const r = await request.get(path);
     expect(r.status(), path).toBe(200);
   }
@@ -32,9 +32,9 @@ test("share preview, search files and the 404 page are in place", async ({ page,
 });
 
 test("the guess API answers and rejects a bad guess without storing it", async ({ request }) => {
-  const stats = await request.get(`${API}/stats?round=R0`);
+  const stats = await request.get(`${API}/stats?round=R1`);
   expect(stats.status()).toBe(200);
-  expect(await stats.json()).toMatchObject({ round: "R0" });
+  expect(await stats.json()).toMatchObject({ round: "R1" });
   const bad = await request.post(`${API}/guess`, { data: {} });
   expect(bad.status()).toBe(400);
 });

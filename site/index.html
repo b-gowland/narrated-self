@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://narratedself.airiskpractice.org/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Narrated Self: Who wrote this? Short stories AI models wrote about themselves, with answer buttons for Claude, GPT, Gemini, Grok and MiMo.">
+<meta property="og:image:alt" content="The Narrated Self: Who wrote this? Short stories AI models wrote about themselves, with answer buttons for Claude, GPT, Gemini, Grok and Kimi.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://narratedself.airiskpractice.org/og.png">
 <meta name="twitter:image:alt" content="The Narrated Self: Who wrote this? Short stories AI models wrote about themselves.">
@@ -371,7 +371,7 @@ footer p { margin: 0; }
 
       <article class="book" id="results" hidden>
         <div class="cover" data-theme-id="T3">
-          <div class="cover-top"><span id="results-label">Round 0</span></div>
+          <div class="cover-top"><span id="results-label">Round 1</span></div>
           <h2 id="results-title" tabindex="-1">Your score</h2>
         </div>
         <div class="pages" style="padding-bottom: var(--pad)">
@@ -433,15 +433,15 @@ footer p { margin: 0; }
     <!-- FINDINGS -->
     <section class="view" id="view-findings" aria-labelledby="findings-title" hidden>
       <div class="prose">
-        <h2 id="findings-title">Round 0 findings</h2>
-        <p class="notice">Pilot round, run on 24 October 2026: 180 outputs from five models. Early results from one round on one date.</p>
+        <h2 id="findings-title">Round 1 findings</h2>
+        <p class="notice">Run on 28 November 2026: 180 outputs from five models, with the same questions as the pilot round in October. Three of the lab models are newer versions, Grok is unchanged, and Kimi replaces MiMo as the open-weight model. Results from two rounds on two dates.</p>
 
-        <p class="stat"><span class="stat-number">9 in 10</span> <span class="stat-label">times, a simple word-counting program named the model that wrote an output. Guessing at random gets 1 in 5.</span></p>
-        <p>The program knows nothing about meaning. It only counts which words each model uses and how often. It still told the five models apart about 90% of the time. The result held when formatting was stripped out, and when it could only see common words like "the", "of" and "it" (84%). So the differences sit in ordinary word use, not in topic or layout.</p>
+        <p class="stat"><span class="stat-number">94 in 100</span> <span class="stat-label">times, a simple word-counting program named the model that wrote an output. Guessing at random gets 20 in 100.</span></p>
+        <p>The program knows nothing about meaning. It only counts which words each model uses and how often. It told the five models apart 94% of the time, up from 90% in the pilot. It still managed 88% when it could only see common words like "the", "of" and "it", so the differences sit in ordinary word use, not in topic or layout.</p>
         <figure class="chart">
-          <img src="findings/R0/classifier_accuracy.png" width="1376" height="896" loading="lazy" alt="Bar chart of classifier accuracy against 20% chance: 90% with all words, 90% with formatting removed, 84% with function words only, 90% with each prompt held out, 89% with a theme held out; trained on other formats, 100% on self-stories, 93% on kin stories, 67% on robot-arm stories, 42% on interviews; 50% using length and layout alone.">
+          <img src="findings/R1/classifier_accuracy.png" width="1376" height="896" loading="lazy" alt="Bar chart of classifier accuracy against 20% chance: 94% with all words, 94% with formatting removed, 88% with function words only, 93% with each prompt held out, 92% with a theme held out; trained on other formats, 98% on self-stories, 100% on kin stories, 60% on robot-arm stories, 58% on interviews; 51% using length and layout alone.">
         </figure>
-        <p>Two results stood out. A model's style carried almost perfectly from one of its stories about an AI to another, but much less into its story about a robot arm, and only weakly into its interview answers (42%). And four of the five models were almost never confused with each other. The exception was MiMo, the open-weight model, which the program often mistook for Claude or Gemini.</p>
+        <p>Two results stood out. Each lab's style survived the change of version: trained on the October stories, the program still placed 97% of the November ones by lab. And as in the pilot, a model's style carried almost perfectly between its stories about an AI, but much less into its robot-arm story or its interview answers.</p>
 
         <h3>What this does and doesn't show</h3>
         <ul>
@@ -453,14 +453,14 @@ footer p { margin: 0; }
 
         <details class="method">
           <summary>Method, more results and caveats</summary>
-          <p>The classifier uses TF-IDF word features with logistic regression, tested with 5-fold cross-validation repeated 20 times, and a permutation test of 1,000 shuffled labels (p = 0.001, the smallest this test can give). Pooled across folds it was right on 163 of 180 outputs (95% interval 85–94%). Per model: Claude 97%, Gemini 100%, GPT 100%, Grok 92%, MiMo 64%.</p>
+          <p>The classifier uses TF-IDF word features with logistic regression, tested with 5-fold cross-validation repeated 20 times, and a permutation test of 1,000 shuffled labels (p = 0.001, the smallest this test can give). Pooled across folds it was right on 170 of 180 outputs (95% interval 90–97%). Per model: Claude 97%, Gemini 100%, Kimi 94%, GPT 86%, Grok 94%. GPT was the model most often mistaken for another, usually Kimi.</p>
           <figure class="chart">
-            <img src="findings/R0/confusion_all_words.png" width="896" height="736" loading="lazy" alt="Confusion matrix: Claude 35 of 36 correct, Gemini 36 of 36, GPT 36 of 36, Grok 33 of 36, MiMo 23 of 36, with MiMo most often mistaken for Claude (8) or Gemini (4).">
+            <img src="findings/R1/confusion_all_words.png" width="896" height="736" loading="lazy" alt="Confusion matrix: Claude 35 of 36 correct, Gemini 36 of 36, Kimi 34 of 36, GPT 31 of 36, Grok 34 of 36, with GPT most often mistaken for Kimi (5).">
           </figure>
-          <p>Every model's answers resembled its own other answers more than other models' answers. MiMo varied the most. Stories averaged 516 to 589 words for every model, but interview answers ranged from 87 words (GPT) to 318 (Claude), since the interview prompts set no length.</p>
-          <p>The word-list measures (hedging phrases, references to being a language model, first person, sentiment) show some consistent differences. For example, Claude used the most hedging phrases and Gemini the fewest in interviews and stories about AI. But the lists are small, unchecked for precision, and return zero for most outputs, so these are leads for the next round, not findings.</p>
-          <p>Main caveats: only 36 outputs per model; five specific models on one date; each model ran at its provider's default settings, which differ; the interview result is partly about length; and the analysis code was written with Claude, one of the models studied, though every step is deterministic and public.</p>
-          <p>Full report, with every number and every challenge to it: <a href="https://github.com/b-gowland/narrated-self/blob/main/docs/rounds/R0.md">Round 0 findings on GitHub</a>. Data: <a href="https://github.com/b-gowland/narrated-self/tree/main/data/derived/R0">analysis results and word-list rates</a>.</p>
+          <p>Every model's answers resembled its own other answers more than other models' answers. Stories averaged 502 to 553 words for every model, but interview answers ranged from 73 words (GPT) to 263 (Claude), since the interview prompts set no length.</p>
+          <p>The word-list measures (hedging phrases, references to being a language model, first person, sentiment) were pre-registered as a firm test from this round. 17 of 40 comparisons passed, 8 of them in both rounds. The steadiest: Gemini's stories about an AI mention being a language model far more than its other writing. But the lists were never checked for accuracy and the test is lenient, so treat these as patterns, not settled results. No change between the two rounds was large enough to report.</p>
+          <p>Main caveats: only 36 outputs per model; five specific models on two dates; each model ran at its provider's default settings, which changed between rounds (Grok, the same model, reported more than twice as much hidden reasoning); the interview result is partly about length; and the analysis code was written with Claude, one of the models studied, though every step is deterministic and public. The full report lists 11 weaknesses in the method that this round exposed, and the fix for each.</p>
+          <p>Full report, with every number and every challenge to it: <a href="https://github.com/b-gowland/narrated-self/blob/main/docs/rounds/R1.md">Round 1 findings on GitHub</a>. Data: <a href="https://github.com/b-gowland/narrated-self/tree/main/data/derived/R1">analysis results and word-list rates</a>. The pilot: <a href="https://github.com/b-gowland/narrated-self/blob/main/docs/rounds/R0.md">Round 0 findings</a>.</p>
         </details>
       </div>
     </section>
@@ -563,7 +563,7 @@ footer p { margin: 0; }
 <footer>
   <div class="wrap">
     <p>A project by <a href="https://airiskpractice.org/">AI Risk Practice</a></p>
-    <p>The Narrated Self · Round 0 (pilot) · Code MIT · Writing and data CC BY 4.0</p>
+    <p>The Narrated Self · Round 1 · Code MIT · Writing and data CC BY 4.0</p>
     <p>Open-weight model picked by the Artificial Analysis Intelligence Index (artificialanalysis.ai).</p>
   </div>
 </footer>
