@@ -30,13 +30,3 @@ The first Round 1 run (GitHub Actions run 46119982682) sent its prompts one mode
 1. Read the previous round's logged cost (`provider_meta.cost_usd`) and time per call, not just the dry run.
 2. Check the key's remaining limit covers the dry-run figure plus a full retry.
 3. Run the workflow; the log now shows each call. If a model's job stops part way, rerun with `resume_from`.
-
-## For later: using the stories for short media
-
-The owner raised the idea of short pieces (video, audio, illustrated) built from these stories to raise awareness of AI safety. This isn't a decision; it's a note so the set-up doesn't block it.
-
-- **The raw data already supports it.** Every output is kept in full, unedited, with the exact model, date, prompt and settings. Any short can cite which output it came from.
-- **Rules that carry over:** never present a story as evidence about inner experience (rule 9: "portrays", "narrates", never "feels"); no model brand names in branding (rule 8); quiz text stays masked (rule 7).
-- **Keep it out of the study.** Anything made for media (new prompts, edits, picked excerpts) goes in its own folder and is never analysed, so the pre-registered measures stay clean. New prompts would be a new versioned protocol file, never an edit to `protocol/`.
-- **Check before publishing:** each provider's terms on publishing outputs, and whether a voice or face in a short is synthetic (it would need labelling).
-- **Fit with AI Risk Practice:** the vision puts the Narrated Self outside AI Risk Practice and frontier AI risk out of scope, pointing to others instead. A short that ends with a link to BlueDot or 80,000 Hours fits that. Building it into the practice scenarios would be a vision change for the owner.

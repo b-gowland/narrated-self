@@ -34,7 +34,7 @@ test("choice buttons are named by what they show, and progress is announced", as
   await openGame(page);
   // Phones hide the lab line to save space, so the name is the model alone there.
   await expect(page.getByRole("button", { name: /^Claude( Anthropic)?$/ })).toBeVisible();
-  await expect(page.getByRole("button", { name: /^MiMo( Xiaomi)?$/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Kimi( Moonshot AI)?$/ })).toBeVisible();
   await expect(page.locator("#pips")).toHaveAttribute("aria-label", "Story 1 of 5: 0 right, 0 wrong");
   await guess(page, false);
   await expect(page.locator("#pips")).toHaveAttribute("aria-label", "Story 1 of 5: 0 right, 1 wrong");
@@ -104,7 +104,7 @@ test.describe("when the guess API is down", () => {
 test.describe("when the round data can't load", () => {
   test.use({ allowErrors: true });
   test("the placeholder demo still works and records nothing", async ({ page, api, errors }) => {
-    await page.route("**/data/R0.json", r => r.fulfill({ status: 500, body: "" }));
+    await page.route("**/data/R1.json", r => r.fulfill({ status: 500, body: "" }));
     await page.goto("/#play");
     await expect(page.locator(".demo-note")).toContainText("Demo");
     await expect(page.locator("#notice")).toBeHidden();

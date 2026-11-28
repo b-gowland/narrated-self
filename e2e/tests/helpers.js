@@ -2,8 +2,8 @@
 import { test as base, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 
-export const ROUND = JSON.parse(readFileSync(new URL("../../site/data/R0.json", import.meta.url), "utf8"));
-export const STATE_KEY = "tns-R0-live-v5";
+export const ROUND = JSON.parse(readFileSync(new URL("../../site/data/R1.json", import.meta.url), "utf8"));
+export const STATE_KEY = "tns-R1-live-v5";
 export const MODEL_IDS = ROUND.models.map(m => m.id);
 export const MODEL_NAMES = ROUND.models.map(m => m.name);
 export const storyById = Object.fromEntries(ROUND.stories.map(s => [s.id, s]));
@@ -11,7 +11,7 @@ const API = "http://127.0.0.1:8787";
 
 // Every test gets: api.calls (what the site tried to send), events (Plausible calls) and errors (console, page and CSP).
 export const test = base.extend({
-  stats: [{ round: "R0", qualifying_guesses: 0, pooled_accuracy: null }, { option: true }],
+  stats: [{ round: "R1", qualifying_guesses: 0, pooled_accuracy: null }, { option: true }],
   initScripts: [[], { option: true }],
   api: [async ({ page, stats }, use) => {
     const calls = [];

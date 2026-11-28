@@ -15,6 +15,12 @@ A project by AI Risk Practice (https://airiskpractice.org).
 - A conversation ending: statelessness and user reliance. Models keep nothing between conversations while users may assume they do.
 - All themes: unreliable self-reports. What a model says about itself changes with framing, so it is weak evidence about behaviour or inner states.
 
+## Round 1 results (28 November 2026)
+- The same classifier identified which of the five models wrote an output 94% of the time (95% interval 90–97%; chance 20%), and 88% using function words alone.
+- Trained on the October outputs, it still placed 97% of the November outputs by lab, although three of the four lab models were new versions.
+- 17 of 40 pre-registered word-list comparisons passed, 8 of them in both rounds; the word lists are unvalidated, so these are patterns, not settled results. No change between rounds was large enough to report.
+- Full report, including 11 weaknesses in the method and their fixes: https://github.com/b-gowland/narrated-self/blob/main/docs/rounds/R1.md
+
 ## Round 0 results (24 October 2026, pilot)
 - A word-statistics classifier identified which of the five models wrote an output 90% of the time (95% interval 85–94%; chance 20%), and 84% using function words alone.
 - Trained on other formats, it identified the author of a self-story 100% of the time but an interview answer only 42% of the time.
