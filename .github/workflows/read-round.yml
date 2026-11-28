@@ -86,8 +86,11 @@ jobs:
           print(f'{len(rows)} readings, {ok} without problems, {q} quotes found word for word, US\${cost:.2f} in total.')")
           git commit -m "data: AI reading of round $ROUND (checklist v1)"
           git push -u origin "$branch"
-          gh pr create --base main --head "$branch" \
+          if ! gh pr create --base main --head "$branch" \
             --title "AI reading of round $ROUND (checklist v1)" \
             --body "Run by the 'Read a round' workflow (run ${{ github.run_id }}). $summary
 
           Before merging: skim a sample of readings against the stories, and check the problem rows in the run log."
+          then
+            echo "::notice::This repository doesn't let Actions open pull requests. Open one from branch $branch: https://github.com/${{ github.repository }}/pull/new/$branch"
+          fi
