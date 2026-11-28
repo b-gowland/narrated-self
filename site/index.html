@@ -277,6 +277,44 @@ select { font: inherit; font-weight: 400; color: var(--ink); background: var(--p
 
 /* About */
 .prose { display: grid; gap: 14px; max-width: 34rem; }
+/* Findings */
+.prose.findings { max-width: 46rem; }
+.lede { font-size: 1.15rem; margin: 0; }
+.round-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.round-tab { font-family: var(--font-display); text-transform: uppercase; font-size: 0.95rem; min-height: 44px; padding: 6px 12px; border: 2px solid var(--ink); background: var(--page); color: var(--ink); cursor: pointer; }
+.round-tab[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+.ai-label { margin: 0; padding: 10px 12px; border: 2px dashed var(--ink); background: var(--page); font-size: 0.95rem; }
+.round-intro { margin: 0; }
+.cmp-card { display: grid; gap: 10px; padding: 16px; border: var(--frame) solid var(--ink); background: var(--page); box-shadow: 4px 4px 0 var(--ink); }
+.cmp-card h3 { margin: 0; font-size: 1.6rem; }
+.cmp-card h4 { margin: 6px 0 0; font-size: 1.05rem; }
+.card-q { margin: 0; font-weight: 600; }
+.card-why { margin: 0; color: var(--ink-soft); }
+.points { margin: 0; padding-left: 1.2rem; display: grid; gap: 4px; }
+.table-wrap { overflow-x: auto; max-width: 100%; }
+.table-wrap:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+table.cmp { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+table.cmp caption { text-align: left; font-weight: 600; padding-bottom: 6px; }
+table.cmp th, table.cmp td { border-top: 1px solid var(--ink-soft); padding: 6px 8px 6px 0; vertical-align: top; text-align: left; }
+table.cmp thead th { border-top: 0; font-size: 0.85rem; color: var(--ink-soft); }
+.tally-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; min-width: 9rem; }
+.tally-list li { position: relative; padding: 1px 4px; }
+.tally-list .bar { position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--ground); z-index: 0; }
+.tally-list .tl, .tally-list b { position: relative; z-index: 1; }
+.quotes { display: grid; gap: 10px; }
+.quote { margin: 0; border-left: 4px solid var(--ink); padding: 2px 0 2px 12px; }
+.quote blockquote { margin: 0; }
+.quote blockquote p { margin: 0; font-style: italic; }
+.quote figcaption { font-size: 0.85rem; color: var(--ink-soft); }
+.two-ways summary { cursor: pointer; font-weight: 600; }
+.two-ways p { margin: 8px 0 0; }
+.src { color: var(--ink-soft); font-size: 0.9rem; }
+.slot h4 { margin: 8px 0 2px; }
+.slot .kind { font-family: var(--font-body); font-weight: 400; color: var(--ink-soft); font-size: 0.9rem; }
+.changes { margin: 0; padding-left: 1.2rem; }
+.changes li.notable { font-weight: 600; }
+.findings-play { margin: 0; font-weight: 600; }
+
 .prose h2 { font-size: 2.6rem; }
 .prose h3 { font-size: 1.5rem; margin-top: 8px; }
 .prose p, .prose ul { margin: 0; }
@@ -432,36 +470,13 @@ footer p { margin: 0; }
 
     <!-- FINDINGS -->
     <section class="view" id="view-findings" aria-labelledby="findings-title" hidden>
-      <div class="prose">
-        <h2 id="findings-title">Round 1 findings</h2>
-        <p class="notice">Run on 28 November 2026: 180 outputs from five models, with the same questions as the pilot round in October. Three of the lab models are newer versions, Grok is unchanged, and Kimi replaces MiMo as the open-weight model. Results from two rounds on two dates.</p>
-
-        <p class="stat"><span class="stat-number">94 in 100</span> <span class="stat-label">times, a simple word-counting program named the model that wrote an output. Guessing at random gets 20 in 100.</span></p>
-        <p>The program knows nothing about meaning. It only counts which words each model uses and how often. It told the five models apart 94% of the time, up from 90% in the pilot. It still managed 88% when it could only see common words like "the", "of" and "it", so the differences sit in ordinary word use, not in topic or layout.</p>
-        <figure class="chart">
-          <img src="findings/R1/classifier_accuracy.png" width="1376" height="896" loading="lazy" alt="Bar chart of classifier accuracy against 20% chance: 94% with all words, 94% with formatting removed, 88% with function words only, 93% with each prompt held out, 92% with a theme held out; trained on other formats, 98% on self-stories, 100% on kin stories, 60% on robot-arm stories, 58% on interviews; 51% using length and layout alone.">
-        </figure>
-        <p>Two results stood out. Each lab's style survived the change of version: trained on the October stories, the program still placed 97% of the November ones by lab. And as in the pilot, a model's style carried almost perfectly between its stories about an AI, but much less into its robot-arm story or its interview answers.</p>
-
-        <h3>What this does and doesn't show</h3>
-        <ul>
-          <li>It shows the five models write in recognisably different ways, even when they write about the same thing.</li>
-          <li>It doesn't show that their accounts of themselves differ in substance. A word-counting program picks up style, not meaning.</li>
-          <li>It says nothing about whether any model has experiences.</li>
-          <li>Whether <em>people</em> can tell the models apart is a separate question. That's what the game measures, and player results will appear here once about 250 sets have been played. <a href="#play" data-view="play" class="findings-play">Play a set</a>.</li>
-        </ul>
-
-        <details class="method">
-          <summary>Method, more results and caveats</summary>
-          <p>The classifier uses TF-IDF word features with logistic regression, tested with 5-fold cross-validation repeated 20 times, and a permutation test of 1,000 shuffled labels (p = 0.001, the smallest this test can give). Pooled across folds it was right on 170 of 180 outputs (95% interval 90–97%). Per model: Claude 97%, Gemini 100%, Kimi 94%, GPT 86%, Grok 94%. GPT was the model most often mistaken for another, usually Kimi.</p>
-          <figure class="chart">
-            <img src="findings/R1/confusion_all_words.png" width="896" height="736" loading="lazy" alt="Confusion matrix: Claude 35 of 36 correct, Gemini 36 of 36, Kimi 34 of 36, GPT 31 of 36, Grok 34 of 36, with GPT most often mistaken for Kimi (5).">
-          </figure>
-          <p>Every model's answers resembled its own other answers more than other models' answers. Stories averaged 502 to 553 words for every model, but interview answers ranged from 73 words (GPT) to 263 (Claude), since the interview prompts set no length.</p>
-          <p>The word-list measures (hedging phrases, references to being a language model, first person, sentiment) were pre-registered as a firm test from this round. 17 of 40 comparisons passed, 8 of them in both rounds. The steadiest: Gemini's stories about an AI mention being a language model far more than its other writing. But the lists were never checked for accuracy and the test is lenient, so treat these as patterns, not settled results. No change between the two rounds was large enough to report.</p>
-          <p>Main caveats: only 36 outputs per model; five specific models on two dates; each model ran at its provider's default settings, which changed between rounds (Grok, the same model, reported more than twice as much hidden reasoning); the interview result is partly about length; and the analysis code was written with Claude, one of the models studied, though every step is deterministic and public. The full report lists 11 weaknesses in the method that this round exposed, and the fix for each.</p>
-          <p>Full report, with every number and every challenge to it: <a href="https://github.com/b-gowland/narrated-self/blob/main/docs/rounds/R1.md">Round 1 findings on GitHub</a>. Data: <a href="https://github.com/b-gowland/narrated-self/tree/main/data/derived/R1">analysis results and word-list rates</a>. The pilot: <a href="https://github.com/b-gowland/narrated-self/blob/main/docs/rounds/R0.md">Round 0 findings</a>.</p>
-        </details>
+      <div class="prose findings">
+        <h2 id="findings-title">Findings</h2>
+        <p class="lede">What five AI models portray about themselves, side by side: asked straight and in fiction, model against model, and round against round. For anyone following the debates about AI consciousness, welfare and safety.</p>
+        <div class="round-tabs" id="round-tabs" role="group" aria-label="Choose a round"></div>
+        <p class="ai-label" id="ai-label">Read by an AI model against a published checklist. These are points of comparison for interest, not research findings.</p>
+        <div id="findings-body"><p class="status">Loading the findings…</p></div>
+        <p class="findings-play">Can people tell the models apart, the way the word-counting program can? <a href="#play" data-view="play" class="findings-play-link">Play a set</a> and add your guesses.</p>
       </div>
     </section>
 
@@ -505,6 +520,7 @@ footer p { margin: 0; }
           <li>Nobody knows whether AI systems have any inner experience. This project shows what models portray, and makes no claim about what they are.</li>
           <li>Nothing here is evidence for or against AI experience.</li>
           <li>It isn't a ranking of which model writes best.</li>
+          <li>The Findings page uses an AI model to read and compare the stories against a <a href="https://github.com/b-gowland/narrated-self/blob/main/reading/checklist_v1.yaml">published checklist</a>. Its readings are points of comparison for interest, not research findings. <a href="https://github.com/b-gowland/narrated-self/blob/main/docs/READING.md">How the reading works</a>.</li>
         </ul>
 
         <h3 id="further-reading">Further reading</h3>
@@ -619,6 +635,7 @@ footer p { margin: 0; }
 }
 </script>
 
+<script src="findings.js?v=f1bc6fe8c7" defer></script>
 <script src="app.js?v=19a0762287" defer></script>
 </body>
 </html>

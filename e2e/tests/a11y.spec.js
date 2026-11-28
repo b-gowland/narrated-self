@@ -35,7 +35,10 @@ for (const scheme of ["light", "dark"]) {
       test(`${v} view`, async ({ page }) => {
         await page.goto(`/#${v}`);
         await expect(page.locator(`#view-${v}`)).toBeVisible();
-        if (v === "findings") await page.click(".method summary");
+        if (v === "findings") {
+          await expect(page.locator("#findings-body .round-intro")).toBeVisible();
+          await page.evaluate(() => document.querySelectorAll("#findings-body details").forEach(d => { d.open = true; }));
+        }
         await scan(page, v);
       });
     }
