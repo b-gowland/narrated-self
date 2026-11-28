@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -42,6 +43,13 @@ def main(argv: list[str] | None = None) -> int:
     cmp_ = sub.add_parser("compare", help="Changes between two rounds (Q4), written to data/derived/compare/")
     cmp_.add_argument("--rounds", nargs=2, required=True, metavar=("BEFORE", "AFTER"))
     cmp_.add_argument("--quick", action="store_true", help="Fewer permutations, for checking the code runs")
+
+    rd = sub.add_parser("read", help="AI reading: a reader model answers the checklist for each output (docs/READING.md)")
+    rd.add_argument("--round", required=True, dest="round_id")
+    rd.add_argument("--limit", type=int, help="Read at most this many outputs (for a cost sample)")
+    rd.add_argument("--checklist", type=int, default=1, help="Checklist version (reading/checklist_v<N>.yaml)")
+
+    cards = sub.add_parser("cards", help="Build site/data/findings.json from every round's readings and measures")
 
     args = parser.parse_args(argv)
     root = Path.cwd()
@@ -89,6 +97,22 @@ def main(argv: list[str] | None = None) -> int:
         from .site_export import write_site_data
 
         out = write_site_data(root, args.round_id, args.models)
+        print(f"Wrote {out.relative_to(root).as_posix()}")
+        return 0
+
+    if args.command == "read":
+        if not os.environ.get("OPENROUTER_API_KEY"):
+            print("OPENROUTER_API_KEY is not set.", file=sys.stderr)
+            return 2
+        from .reading import read_round
+
+        result = read_round(root, args.round_id, version=args.checklist, limit=args.limit)
+        return 1 if result["failed"] else 0
+
+    if args.command == "cards":
+        from .cards import write_findings
+
+        out = write_findings(root)
         print(f"Wrote {out.relative_to(root).as_posix()}")
         return 0
 

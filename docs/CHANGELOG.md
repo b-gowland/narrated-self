@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-28 — AI reading (a second, labelled layer)
+- **Rule 1 changed by the maintainer.** The pre-registered measures stay model-free. A separate AI reading is now allowed for the site's points of comparison: automated, labelled as AI-assisted, no claims, never fed into the pre-registered analysis. See `docs/READING.md` and `CLAUDE.md`.
+- **Checklist v1** (`reading/checklist_v1.yaml`): inner life, framing, grounding, tropes, wants, states, shutdown, being watched, oversight, and whether the text invites sympathy, plus one exact quote.
+- **Reader:** Qwen 4 Max (Alibaba, a lab not in the study), host pinned, temperature 0. Mistral Large 4 is the backup.
+- **`tns read`** and the **"Read a round"** workflow: masked text only, quotes checked word for word, every reading logged in full (`data/derived/<round>/reading_v1.jsonl`). Resumable, with a limit for a cost sample.
+
 ## 2026-11-28 — Scripts load by version
 - Browsers kept `app.js` for up to 4 hours, so after the Round 1 deploy returning visitors ran the old script on the new page: a "Round 0" banner and Round 0 stories. `index.html` now loads `app.js` and `analytics.js` with `?v=` and a hash of their contents. `tns site` stamps it, and a test fails if a script changes without a new stamp.
 
