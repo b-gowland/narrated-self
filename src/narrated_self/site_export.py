@@ -57,9 +57,41 @@ def build_site_data(root: Path, round_id: str, config_path: Path | None = None) 
     }
 
 
+VERSIONED_SCRIPTS = ("app.js", "analytics.js")
+
+
+def asset_version(path: Path) -> str:
+    """Short content hash, used as ?v= so browsers fetch a script again whenever it changes."""
+    import hashlib
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+
+
+def stamp_scripts(root: Path) -> bool:
+    """Point index.html at the current version of each site script. Returns True if the page changed.
+
+    The host lets browsers keep scripts for hours, so without this a returning visitor could run an old
+    app.js against a new page (seen 28 Nov 2026: the Round 1 page showed Round 0 stories).
+    """
+    import re
+    page = root / "site" / "index.html"
+    if not page.exists():
+        return False
+    html = page.read_text(encoding="utf-8")
+    new = html
+    for name in VERSIONED_SCRIPTS:
+        if not (root / "site" / name).exists():
+            continue
+        v = asset_version(root / "site" / name)
+        new = re.sub(rf'src="{re.escape(name)}(\?v=[0-9a-f]+)?"', f'src="{name}?v={v}"', new)
+    if new != html:
+        page.write_text(new, encoding="utf-8", newline="\n")
+    return new != html
+
+
 def write_site_data(root: Path, round_id: str, config_path: Path | None = None) -> Path:
     data = build_site_data(root, round_id, config_path)
     out = root / "site" / "data" / f"{round_id}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    stamp_scripts(root)
     return out

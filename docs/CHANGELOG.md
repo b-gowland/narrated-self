@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-11-28 — Scripts load by version
+- Browsers kept `app.js` for up to 4 hours, so after the Round 1 deploy returning visitors ran the old script on the new page: a "Round 0" banner and Round 0 stories. `index.html` now loads `app.js` and `analytics.js` with `?v=` and a hash of their contents. `tns site` stamps it, and a test fails if a script changes without a new stamp.
+
 ## 2026-11-28 — Round 1 results
 - **Round 1 note** (`docs/rounds/R1.md`), drafted by Claude at the maintainer's request from the deterministic measures only. Measures computed locally with `tns mask`, `tns analyse` and `tns compare`, because the workflow's last job ran out of time (fixed the same day).
 - **Q3 and Q4 confirmatory from R1, as planned (§3).** The word lists weren't changed or precision-checked before R1, so the Q3 results carry the R0 caveats. The note says so and lists the options for R2.
