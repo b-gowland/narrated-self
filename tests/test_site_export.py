@@ -60,3 +60,24 @@ def test_written_file_never_contains_names_inside_story_text(round_done: Path):
 def test_site_export_requires_masking_first(repo: Path):
     with pytest.raises(FileNotFoundError, match="tns mask"):
         build_site_data(repo, "R0")
+
+
+def test_published_page_loads_current_script_versions():
+    """index.html must ask for each script by its current content hash (run `tns site` or stamp_scripts)."""
+    from narrated_self.site_export import VERSIONED_SCRIPTS, asset_version
+    root = Path(__file__).resolve().parents[1]
+    html = (root / "site" / "index.html").read_text(encoding="utf-8")
+    for name in VERSIONED_SCRIPTS:
+        assert f'src="{name}?v={asset_version(root / "site" / name)}"' in html, f"{name}: run stamp_scripts"
+
+
+def test_stamp_scripts_updates_and_is_idempotent(tmp_path: Path):
+    from narrated_self.site_export import stamp_scripts
+    (tmp_path / "site").mkdir()
+    for n in ("app.js", "analytics.js"):
+        (tmp_path / "site" / n).write_text("// v1", encoding="utf-8")
+    page = tmp_path / "site" / "index.html"
+    page.write_text('<script src="analytics.js"></script><script src="app.js?v=0000000000" defer></script>', encoding="utf-8")
+    assert stamp_scripts(tmp_path) is True
+    assert "?v=0000000000" not in page.read_text(encoding="utf-8")
+    assert stamp_scripts(tmp_path) is False
