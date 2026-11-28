@@ -130,7 +130,7 @@ test("a finished set still shows the score after a reload", async ({ page }) => 
 test("a damaged saved game starts a fresh set", async ({ page }) => {
   await openGame(page);
   for (const bad of ['{"set":["nope"],"set_id":"x","i":0,"results":[]}', "not json", '{"i":3}']) {
-    await page.evaluate(v => localStorage.setItem("tns-R0-live-v5", v), bad);
+    await page.evaluate(v => localStorage.setItem("tns-R1-live-v5", v), bad);
     await page.reload();
     await expectFreshStory(page, 1);
   }
@@ -139,12 +139,12 @@ test("a damaged saved game starts a fresh set", async ({ page }) => {
 test("the results card and share text number each set", async ({ page }) => {
   await openGame(page);
   await playSet(page);
-  await expect(page.locator("#results-label")).toHaveText("Round 0 · Set 1");
-  await expect(page.locator("#share-text")).toContainText("THE NARRATED SELF · Round 0, set 1");
+  await expect(page.locator("#results-label")).toHaveText("Round 1 · Set 1");
+  await expect(page.locator("#share-text")).toContainText("THE NARRATED SELF · Round 1, set 1");
   await page.click("#again");
   await playSet(page);
-  await expect(page.locator("#results-label")).toHaveText("Round 0 · Set 2");
-  await expect(page.locator("#share-text")).toContainText("Round 0, set 2");
+  await expect(page.locator("#results-label")).toHaveText("Round 1 · Set 2");
+  await expect(page.locator("#share-text")).toContainText("Round 1, set 2");
 });
 
 test("story text and buttons never show unmasked model names in quiz stories", async ({ page }) => {

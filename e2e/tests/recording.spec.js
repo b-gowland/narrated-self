@@ -13,7 +13,7 @@ test("each guess sends exactly the pre-registered fields", async ({ page, api })
   g.forEach((x, k) => {
     expect(Object.keys(x).sort()).toEqual(
       ["device_id", "first_set", "guess", "ms_to_guess", "mode", "position", "round", "set_id", "story_id"].sort());
-    expect(x).toMatchObject({ round: "R0", mode: "quiz", device_id: device, set_id: s.set_id, first_set: true, story_id: s.set[k], position: k + 1 });
+    expect(x).toMatchObject({ round: "R1", mode: "quiz", device_id: device, set_id: s.set_id, first_set: true, story_id: s.set[k], position: k + 1 });
     expect(MODEL_IDS).toContain(x.guess);
     expect(Number.isInteger(x.ms_to_guess) && x.ms_to_guess >= 0).toBe(true);
   });
@@ -123,12 +123,12 @@ test("Plausible start is not sent again when a reload lands on story 1 after gue
 });
 
 test.describe("players line", () => {
-  test.use({ stats: { round: "R0", qualifying_guesses: 1234, pooled_accuracy: 0.412 } });
+  test.use({ stats: { round: "R1", qualifying_guesses: 1234, pooled_accuracy: 0.412 } });
   test("shows the running total once there are guesses", async ({ page, api }) => {
     await openGame(page);
     await playSet(page);
     await expect(page.locator("#players")).toHaveText("Players so far: 41% right across 1,234 first-play guesses.");
-    expect(api.calls.some(c => c.path === "/stats" && c.query.round === "R0")).toBe(true);
+    expect(api.calls.some(c => c.path === "/stats" && c.query.round === "R1")).toBe(true);
   });
 });
 

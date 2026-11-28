@@ -1,7 +1,7 @@
 // The Narrated Self: game, comparison views and anonymous guess logging. Loaded by index.html.
 (async () => {
   const $ = id => document.getElementById(id);
-  const ROUND_URL = "data/R0.json";
+  const ROUND_URL = "data/R1.json";
 
   async function loadRound(url) {
     try {
@@ -82,10 +82,11 @@
   }
   function updateNotice() {
     if (data.real) {
+      const roundLabel = `Round ${String(data.round).replace(/^R/, "")}`;
       document.querySelector(".demo-note .wrap").textContent =
-        !CAN_LOG ? "Preview · round 0 · real model outputs, names blacked out · guesses aren't recorded here"
-        : recording ? "Round 0 · real model outputs, names blacked out · guesses recorded anonymously for research"
-        : "Round 0 · real model outputs, names blacked out · your guesses aren't being recorded";
+        !CAN_LOG ? `Preview · ${roundLabel.toLowerCase()} · real model outputs, names blacked out · guesses aren't recorded here`
+        : recording ? `${roundLabel} · real model outputs, names blacked out · guesses recorded anonymously for research`
+        : `${roundLabel} · real model outputs, names blacked out · your guesses aren't being recorded`;
     }
     $("notice").hidden = !CAN_LOG;
     $("notice-text").textContent = recording
@@ -263,7 +264,7 @@
     renderPips();
   }
 
-  // "Round 0" from "R0"; the set number counts this device's sets (older saved games have none).
+  // "Round 1" from "R1"; the set number counts this device's sets (older saved games have none).
   const roundLabel = `Round ${String(data.round).replace(/^R/, "")}`;
   const setLabel = sep => state.n ? `${roundLabel}${sep}set ${state.n}` : roundLabel;
 

@@ -80,6 +80,6 @@ test.describe("with no share sheet and copying blocked", () => {
 
 test("the share text shows the score and gives nothing away", async ({ page }) => {
   const text = await finish(page);
-  expect(text).toBe("THE NARRATED SELF · Round 0, set 1\n🟩⬛🟩🟩⬛ 3/5\nWho wrote this?");
+  expect(text).toBe("THE NARRATED SELF · Round 1, set 1\n🟩⬛🟩🟩⬛ 3/5\nWho wrote this?");
   for (const n of MODEL_NAMES) expect(text).not.toContain(n);
 });

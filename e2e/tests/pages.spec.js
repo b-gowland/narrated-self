@@ -85,7 +85,7 @@ test("Interview vs story shows the chosen model's answer and story", async ({ pa
 test("the link from a reveal opens Interview vs story for that model and theme", async ({ page }) => {
   await openGame(page);
   const g = await guess(page, true);
-  const s = await page.evaluate(() => JSON.parse(localStorage.getItem("tns-R0-live-v5")));
+  const s = await page.evaluate(() => JSON.parse(localStorage.getItem("tns-R1-live-v5")));
   await page.click("#to-interview");
   await expect(page.locator("#view-compare")).toBeVisible();
   await expect(page.locator("#cmp-model")).toHaveValue(g.answer);
@@ -104,7 +104,7 @@ test("AI vs robot arm pairs an AI story with a robot-arm story from the same mod
     await expect(books.nth(1).locator("h2")).toHaveText("About a 1980s robot arm");
     const label = await books.nth(0).locator(".cover-top span").textContent();
     expect(label).toBe(await books.nth(1).locator(".cover-top span").textContent());
-    expect(label).toMatch(/written by (Claude|GPT|Gemini|Grok|MiMo)$/);
+    expect(label).toMatch(/written by (Claude|GPT|Gemini|Grok|Kimi)$/);
     await expect(books.nth(1).locator(".story p").first()).not.toBeEmpty();
     await page.click("#ctl-next");
   }

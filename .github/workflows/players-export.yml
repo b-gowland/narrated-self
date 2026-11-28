@@ -16,7 +16,7 @@ concurrency:
 
 env:
   API: https://narratedself-api.airiskpractice.org
-  ROUNDS: R0
+  ROUNDS: R0 R1
 
 jobs:
   export:

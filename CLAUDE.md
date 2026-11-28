@@ -37,6 +37,7 @@ You are the **engineer**: API runners, logging, measures, quiz data, charts and 
 - Wording and repo QA: `uv run python scripts/qa.py` and the `qa` skill
 
 ## Before you finish any task
+- After a round, write `docs/rounds/R<N>.md` with a method review (see `docs/rounds/README.md`): every flaw the round exposed in the method or set-up, its effect on the findings, the fix, and the status of the previous round's fixes. Never leave a known flaw out of the findings.
 - Run tests. If `site/` changed, run the browser tests too (`cd e2e && npm test`), and add a test for any bug you fix.
 - Confirm no files in `protocol/` changed if `prereg-v1` exists (`git diff prereg-v1 -- protocol/`).
 - Confirm `data/raw/` only gained files.
