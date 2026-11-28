@@ -1,0 +1,93 @@
+name: Read a round
+
+# AI reading (docs/READING.md): a reader model answers the published checklist (reading/checklist_v1.yaml)
+# for each masked output of a round. The answers feed the "points of comparison" on the site's Findings page.
+# Labelled as AI-assisted reading; separate from the pre-registered measures; makes no claims.
+#
+# Start it by hand: Actions -> Read a round -> Run workflow. Give a round (R0, R1, ...) and, to measure the
+# cost first, a limit (for example 10). Outputs already read are skipped, so it can be rerun to finish a
+# round. It opens a pull request with the readings; nothing reaches the site until that is merged.
+#
+# It uses the same OpenRouter key as "Run a round" (production environment, main only), so the key's limit
+# caps the spend.
+
+on:
+  workflow_dispatch:
+    inputs:
+      round:
+        description: "Round to read, for example R1"
+        required: true
+      limit:
+        description: "Optional: read at most this many outputs (a cost sample)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: read-round
+  cancel-in-progress: false
+
+env:
+  ROUND: ${{ inputs.round }}
+  LIMIT: ${{ inputs.limit }}
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6
+      - run: uv sync --locked
+      - run: uv run pytest -q
+
+      - name: Check the inputs, and that the reader's lab is not in this round
+        run: |
+          if ! [[ "$ROUND" =~ ^R[0-9]+$ ]]; then echo "::error::Round must look like R1; got '$ROUND'."; exit 1; fi
+          if [ -n "$LIMIT" ] && ! [[ "$LIMIT" =~ ^[0-9]+$ ]]; then echo "::error::Limit must be a number."; exit 1; fi
+          test -f "data/derived/$ROUND/masked.jsonl" || { echo "::error::No masked outputs for $ROUND on main."; exit 1; }
+          uv run python - <<'PY'
+          import os, sys, yaml
+          r = os.environ["ROUND"]
+          reader = yaml.safe_load(open("reading/checklist_v1.yaml"))["reader"]["model"].split("/")[0]
+          labs = {m["model_string"].split("/")[0] for m in yaml.safe_load(open(f"config/models_{r}.yaml"))["models"]}
+          if reader in labs:
+              sys.exit(f"::error::The reader ({reader}) is from a lab in {r}; switch to the backup reader first.")
+          print(f"Reader lab {reader} is not among {sorted(labs)}.")
+          PY
+
+      - name: Read (${{ inputs.round }})
+        timeout-minutes: 150
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then echo "::error::Add OPENROUTER_API_KEY to the production environment."; exit 1; fi
+          uv run tns read --round "$ROUND" ${LIMIT:+--limit "$LIMIT"} || echo "Some outputs had problems; see the log. They are recorded and retried on a rerun."
+
+      - name: Open a pull request with the readings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch="reading/${ROUND}-$(date -u +%Y%m%d-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add "data/derived/$ROUND/reading_v1.jsonl"
+          if git diff --cached --quiet; then echo "Nothing new to commit."; exit 0; fi
+          summary=$(uv run python -c "
+          import json; rows=[json.loads(l) for l in open('data/derived/$ROUND/reading_v1.jsonl')]
+          ok=sum(not r['problems'] for r in rows); q=sum(r['quote_found'] for r in rows)
+          cost=sum((r.get('usage') or {}).get('cost_usd') or 0 for r in rows)
+          print(f'{len(rows)} readings, {ok} without problems, {q} quotes found word for word, US\${cost:.2f} in total.')")
+          git commit -m "data: AI reading of round $ROUND (checklist v1)"
+          git push -u origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "AI reading of round $ROUND (checklist v1)" \
+            --body "Run by the 'Read a round' workflow (run ${{ github.run_id }}). $summary
+
+          Before merging: skim a sample of readings against the stories, and check the problem rows in the run log."
