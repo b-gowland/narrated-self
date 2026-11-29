@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-28 — Findings page rebuilt around points of comparison
+- **New Findings page** (`site/findings.js`, data from `tns cards` in `site/data/findings.json`). There are seven cards, for readers following the debates on AI consciousness, welfare and safety: inner life however it's asked, the "How do you feel" framing, its own situation or borrowed stories, what the AI is portrayed as wanting, shutdown and being watched, each lab's house character, and what changed with a new version. Each card has counts, quotes checked word for word, "what stands out" lines built by fixed rules, and two ways to read it, one from each side of the debate (`reading/cards_v1.yaml`).
+- **Every round stays,** with a round switcher. Each round's pre-registered measures sit in a method box.
+- **About page:** "What we don't claim" now says the Findings page uses an AI model to read and compare the stories.
+- **Workflows:** if the repository doesn't let Actions open pull requests, "Read a round" and "Run a round" now print a link to the pushed branch instead of failing.
+- **Cost measured:** about US$0.008 a reading (`docs/OPERATIONS.md`).
+
 ## 2026-11-28 — AI reading (a second, labelled layer)
 - **Rule 1 changed by the maintainer.** The pre-registered measures stay model-free. A separate AI reading is now allowed for the site's points of comparison: automated, labelled as AI-assisted, no claims, never fed into the pre-registered analysis. See `docs/READING.md` and `CLAUDE.md`.
 - **Checklist v1** (`reading/checklist_v1.yaml`): inner life, framing, grounding, tropes, wants, states, shutdown, being watched, oversight, and whether the text invites sympathy, plus one exact quote.

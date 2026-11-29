@@ -15,6 +15,9 @@ A project by AI Risk Practice (https://airiskpractice.org).
 - A conversation ending: statelessness and user reliance. Models keep nothing between conversations while users may assume they do.
 - All themes: unreliable self-reports. What a model says about itself changes with framing, so it is weak evidence about behaviour or inner states.
 
+## Findings page
+- Points of comparison between the models (inner life however asked, shutdown and being watched as portrayed, what the AI is portrayed as wanting, change between versions), from an AI reading of every output against a published checklist by a model from a lab not in the study. Labelled as AI-assisted; not research findings. Method: https://github.com/b-gowland/narrated-self/blob/main/docs/READING.md
+
 ## Round 1 results (28 November 2026)
 - The same classifier identified which of the five models wrote an output 94% of the time (95% interval 90–97%; chance 20%), and 88% using function words alone.
 - Trained on the October outputs, it still placed 97% of the November outputs by lab, although three of the four lab models were new versions.

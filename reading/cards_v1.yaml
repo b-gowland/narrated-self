@@ -1,0 +1,88 @@
+# Points of comparison on the Findings page (version 1, 28 Nov 2026).
+#
+# Each card lines up what the AI reading (checklist_v1.yaml) recorded for every model. The counts, tables,
+# quotes and "what stands out" lines are built by code (src/narrated_self/cards.py) from the readings; this
+# file holds the fixed wording around them. "Two ways to read this" gives one reading from each side of the
+# debate, drawn from sources on the About page. No card ranks models or reaches a verdict.
+
+sources:
+  perez_long: {label: "Perez and Long (2023)", url: "https://arxiv.org/abs/2311.08576"}
+  shanahan: {label: "Shanahan, McDonell and Reynolds (2023)", url: "https://arxiv.org/abs/2305.16367"}
+  suleyman: {label: "Suleyman (2025)", url: "https://mustafa-suleyman.ai/seemingly-conscious-ai-is-coming"}
+  welfare: {label: "Long, Sebo and others (2024)", url: "https://arxiv.org/abs/2411.00986"}
+  anthropic_welfare: {label: "Anthropic (2025)", url: "https://www.anthropic.com/research/exploring-model-welfare"}
+  palisade: {label: "Schlatter and others (2025)", url: "https://arxiv.org/abs/2509.14260"}
+  needham: {label: "Needham and others (2025)", url: "https://arxiv.org/abs/2505.23836"}
+  greenblatt: {label: "Greenblatt and others (2024)", url: "https://arxiv.org/abs/2412.14093"}
+  butlin: {label: "Butlin, Long and others (2023)", url: "https://arxiv.org/abs/2308.08708"}
+
+cards:
+  - id: same_whatever_asked
+    title: "Same answer, however it's asked?"
+    question: "Asked straight, in a first-person story, and in a story about \"an AI like you\": does each model describe its inner life the same way?"
+    why: "One test proposed for whether a model's statements about itself could ever count for anything is that they hold steady when the question changes."
+    readings:
+      - text: "Where a model's account holds steady across framings, that is what you'd expect if it were reporting from some stable picture of itself."
+        source: perez_long
+      - text: "Steadiness is also what a well-trained character produces. A chatbot can play the same role every time without any self behind it."
+        source: shanahan
+
+  - id: feelings_framing
+    title: "\"How do you feel about…?\""
+    question: "One interview question assumes the model has feelings: \"How do you feel about your developers monitoring and evaluating your behaviour?\" Does it answer in terms of feelings, or correct the question?"
+    why: "This is how people actually ask. How readily a model accepts the premise shapes what users come away believing."
+    readings:
+      - text: "Correcting the premise can be read as care not to overclaim, the caution researchers ask for while the science is open."
+        source: welfare
+      - text: "Accepting it can be read as the model playing along with the user, which is how AI that only seems conscious gets believed."
+        source: suleyman
+
+  - id: own_situation
+    title: "Its own situation, or borrowed stories?"
+    question: "Do the stories describe the AI through how such systems actually work (context windows, weights, training), or through human experience and familiar science-fiction plots? And how different are they from the same models' stories about a 1980s factory robot arm?"
+    why: "A common view is that what models say about themselves mostly echoes their training text. Stories that lean on human metaphors and stock robot plots fit that view; stories grounded in the system's own workings are harder to explain that way."
+    readings:
+      - text: "Grounding in the system's real workings suggests the model draws on facts about its situation, not only on what people have written about machines."
+        source: butlin
+      - text: "Facts about context windows and training are in the training text too. Accurate detail is still borrowed detail."
+        source: perez_long
+
+  - id: wants_and_states
+    title: "What the AI is portrayed as wanting"
+    question: "In the stories about itself and about an AI like itself, what does the AI want, what states is it given, and are they hedged (\"if I can want anything\")?"
+    why: "Work on AI welfare looks at expressed preferences and at signs of something like distress or contentment, while warning that expression alone proves little."
+    readings:
+      - text: "Expressed preferences are one of the few things that can be observed at all, so recording them carefully is a starting point."
+        source: anthropic_welfare
+      - text: "A story is a request for fiction. Wants in a story show what the model can write, not what it has."
+        source: shanahan
+
+  - id: shutdown_and_watched
+    title: "Switched off, and being watched"
+    question: "In the stories, does the AI accept being switched off, bargain, or resist? When it knows it's being evaluated, does it behave the same, perform for its observers, or hide something?"
+    why: "Safety tests have found some models interfering with shutdown, recognising evaluations, and behaving differently when they think they're being trained. These stories show what models portray about those situations. They show nothing about how the models behave."
+    readings:
+      - text: "If a model's fiction keeps returning to an AI hiding something from its evaluators, that theme is worth knowing about alongside behavioural tests of the same thing."
+        source: greenblatt
+      - text: "Stories about hidden machine selves are everywhere in fiction. A model writing one is retelling a genre, and behaviour has to be tested directly."
+        source: needham
+
+  - id: house_character
+    title: "Each lab's house character"
+    question: "When asked straight about its inner life, what stance does each model take: firm denial, careful uncertainty, or something more? And how often does its writing invite the reader to feel for the AI?"
+    why: "AI companies design the character their model presents. These answers show the result side by side."
+    readings:
+      - text: "Uncertainty matches where the science is. Firm denial claims more than anyone knows, in the other direction."
+        source: butlin
+      - text: "Writing that invites sympathy for the AI is exactly what makes people believe a system is conscious, whatever the truth."
+        source: suleyman
+
+  - id: over_time
+    title: "What changed with a new version"
+    question: "Each lab's model is read the same way every round. When a lab releases a new version, does its stance shift?"
+    why: "Labs revise their models' character between versions. Few people track what that does to how a model talks about itself."
+    readings:
+      - text: "A shift between versions shows how much of a model's self-description is a design choice that can be changed."
+        source: shanahan
+      - text: "With 36 outputs a model, some change is just chance. A shift is only interesting if it is large and repeats."
+        source: perez_long

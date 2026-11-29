@@ -47,7 +47,7 @@ test("the wordmark and the Findings play link go to the game", async ({ page }) 
   await page.click(".wordmark");
   await expect(page.locator("#view-play")).toBeVisible();
   await page.click('nav a[data-view="findings"]');
-  await page.click(".findings-play");
+  await page.click(".findings-play-link");
   await expect(page.locator("#view-play")).toBeVisible();
 });
 
@@ -113,9 +113,9 @@ test("AI vs robot arm pairs an AI story with a robot-arm story from the same mod
 test("Findings charts load and the method section opens with spaced paragraphs", async ({ page }) => {
   await page.goto("/#findings");
   await page.click(".method summary");
-  const imgs = page.locator("#view-findings img");
-  await expect(imgs).toHaveCount(2);
-  for (let k = 0; k < 2; k++) {
+  const imgs = page.locator("#view-findings details.method img");
+  await expect(imgs).toHaveCount(1);
+  for (let k = 0; k < 1; k++) {
     await imgs.nth(k).scrollIntoViewIfNeeded();
     await expect.poll(() => imgs.nth(k).evaluate(i => i.complete && i.naturalWidth)).toBeGreaterThan(0);
     expect((await imgs.nth(k).getAttribute("alt")).length).toBeGreaterThan(40);

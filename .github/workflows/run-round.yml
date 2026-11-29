@@ -219,7 +219,7 @@ jobs:
           if [ "$RUN_RESULT" != "success" ]; then
             status="Not every model finished (run jobs: $RUN_RESULT). To send only the missing cells, run this workflow again with round $ROUND and resume_from $branch."
           fi
-          gh pr create --base main --head "$branch" \
+          if ! gh pr create --base main --head "$branch" \
             --title "Round $ROUND: outputs, masking and measures" \
             --body "Run by the 'Run a round' workflow (run ${{ github.run_id }}). Outputs per model:${{ steps.count.outputs.summary }} total ${{ steps.count.outputs.total }}.
 
@@ -228,6 +228,9 @@ jobs:
           The raw outputs are committed first; masking and the measures follow in a second commit when they finish (see the run log if they don't).
 
           Before merging: read the run log for failed cells, check the masking log in data/derived/$ROUND/, run the QA script and write docs/rounds/$ROUND.md. The site data (tns site) is built after review."
+          then
+            echo "::notice::This repository doesn't let Actions open pull requests. Open one from branch $branch: https://github.com/${{ github.repository }}/pull/new/$branch"
+          fi
 
       - name: Mask names and run the measures
         id: measures
@@ -249,5 +252,5 @@ jobs:
             git push origin "${{ steps.pr.outputs.branch }}"
           fi
           if [ "$MEASURES_RESULT" != "success" ]; then
-            gh pr comment "${{ steps.pr.outputs.branch }}" --body "The masking or measures step did not finish ($MEASURES_RESULT). The raw outputs are safe in this PR; run tns mask and tns analyse locally."
+            gh pr comment "${{ steps.pr.outputs.branch }}" --body "The masking or measures step did not finish ($MEASURES_RESULT). The raw outputs are safe in this PR; run tns mask and tns analyse locally." || echo "::warning::The masking or measures step did not finish ($MEASURES_RESULT). The raw outputs are safe in this PR; run tns mask and tns analyse locally."
           fi

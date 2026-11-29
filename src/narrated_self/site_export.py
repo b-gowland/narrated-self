@@ -57,7 +57,7 @@ def build_site_data(root: Path, round_id: str, config_path: Path | None = None) 
     }
 
 
-VERSIONED_SCRIPTS = ("app.js", "analytics.js")
+VERSIONED_SCRIPTS = ("app.js", "analytics.js", "findings.js")
 
 
 def asset_version(path: Path) -> str:
