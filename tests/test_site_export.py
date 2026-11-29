@@ -81,3 +81,11 @@ def test_stamp_scripts_updates_and_is_idempotent(tmp_path: Path):
     assert stamp_scripts(tmp_path) is True
     assert "?v=0000000000" not in page.read_text(encoding="utf-8")
     assert stamp_scripts(tmp_path) is False
+
+
+def test_static_page_does_not_announce_placeholder_text():
+    """Crawlers and link previews read the page before any script runs (found in a review, 28 Nov 2026)."""
+    root = Path(__file__).resolve().parents[1]
+    html = (root / "site" / "index.html").read_text(encoding="utf-8")
+    banner = html[html.index('<div class="demo-note" role="note">\n'):][:300]
+    assert "placeholder" not in banner.lower()

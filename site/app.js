@@ -87,6 +87,8 @@
         !CAN_LOG ? `Preview · ${roundLabel.toLowerCase()} · real model outputs, names blacked out · guesses aren't recorded here`
         : recording ? `${roundLabel} · real model outputs, names blacked out · guesses recorded anonymously for research`
         : `${roundLabel} · real model outputs, names blacked out · your guesses aren't being recorded`;
+    } else {
+      document.querySelector(".demo-note .wrap").textContent = "Demo · placeholder text, not real model output (the stories couldn't be loaded)";
     }
     $("notice").hidden = !CAN_LOG;
     $("notice-text").textContent = recording
