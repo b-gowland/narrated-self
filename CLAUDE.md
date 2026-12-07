@@ -37,6 +37,7 @@ You are the **engineer**: API runners, logging, measures, quiz data, charts and 
 - Tests: `pytest`, `node --test` (worker) and Playwright browser tests (`e2e/`, `npm test`); CI via GitHub Actions, and the deploy only publishes if the browser tests pass
 - Security, credentials and costs: `docs/OPERATIONS.md`
 - Wording and repo QA: `uv run python scripts/qa.py` and the `qa` skill
+- General writing rules (titles, hooks, endings, buttons, posts, set-level sameness): the shared writing standard, kept in the ai-risk-training repo as WRITING-STANDARD.md in its docs folder. This repo's own rules (rule 9, the masking rules) come first
 
 ## Before you finish any task
 - After a round, write `docs/rounds/R<N>.md` with a method review (see `docs/rounds/README.md`): every flaw the round exposed in the method or set-up, its effect on the findings, the fix, and the status of the previous round's fixes. Never leave a known flaw out of the findings.
