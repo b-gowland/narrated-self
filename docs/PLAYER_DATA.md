@@ -40,6 +40,7 @@ This implements the player-data protocol in `docs/PREREGISTRATION.md` §9.
 - **Clearing browser data gives a new device ID.** A returning player then counts as a first set again. Answers can also spread between players.
 - **The answer key is visible to anyone who reads the site's data file,** so a determined cheat can score perfectly. The 5-second exclusion and first-play rule limit this, but don't stop it.
 - **Bot detection is basic.** Cloudflare's advanced bot scoring isn't available on the free plan.
+- **Guesses on sample-1 stories before 7 Dec 2026** may come from players who had already read that story with its model named in "Interview vs story" or "AI vs robot arm". From 7 Dec the quiz leaves those stories out (`docs/CHANGELOG.md`).
 
 ## One-time setup (about 10 minutes)
 Run these from the repo folder in a terminal.
