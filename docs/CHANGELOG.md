@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — Named stories left out of the quiz
+- An outside review (Gemini, 7 Dec) found that "Interview vs story" and "AI vs robot arm" show stories with the model named, and those same stories (sample 1 of S1 and S2) were in the quiz pool. A player could read a story there and then be asked to guess who wrote it.
+- **Fix:** the quiz now draws only samples 2 and 3 of S1 and S2, which no other view shows with a name. That leaves 12 stories per model in each round. A browser test checks it.
+- **Effect on data already collected:** guesses on sample-1 stories made before this change may come from players who had read that story with its name. They are kept, and the story ID in each guess row identifies them (`sample` 1 in the round file), so any analysis can leave them out or compare them with the rest.
+
 ## 2026-11-29 — No placeholder banner before the stories load
 - An outside review found that crawlers and link previews, which read the page before any script runs, saw "Demo · placeholder text, not real model output". The static banner now says the stories are loading, the demo label appears only if the stories fail to load, and visitors without JavaScript get a note pointing to the open data. A test keeps the placeholder wording out of the static page.
 

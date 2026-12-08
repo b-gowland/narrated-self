@@ -25,9 +25,12 @@
   // Real round data, shaped for the game. Each set has one story per model, drawn from the quiz pool.
   function fromRound(real, demo) {
     const stories = real.stories;
-    const find = (model, theme, cond, sample = 1) =>
+    // "Interview vs story" and "AI vs robot arm" show sample 1 of a cell with the model named. Those stories are
+    // left out of the quiz, so a player can't read a story with its author's name and then be asked to guess it.
+    const SHOWN = 1;
+    const find = (model, theme, cond, sample = SHOWN) =>
       stories.find(s => s.model === model && s.theme === theme && s.cond === cond && s.sample === sample);
-    const pool = stories.filter(s => real.quiz.conditions.includes(s.cond) && s.words >= real.quiz.min_words);
+    const pool = stories.filter(s => real.quiz.conditions.includes(s.cond) && s.words >= real.quiz.min_words && s.sample !== SHOWN);
     const themes = {};
     for (const [t, d] of Object.entries(demo.themes)) {
       themes[t] = { ...d, direct: real.prompts[t]?.D ?? d.direct, self: real.prompts[t]?.S1 ?? d.self };

@@ -52,6 +52,8 @@ test("each set has one story per model, from the quiz pool", async ({ page }) =>
   for (const x of stories) {
     expect(ROUND.quiz.conditions).toContain(x.cond);
     expect(x.words).toBeGreaterThanOrEqual(ROUND.quiz.min_words);
+    // Sample 1 is shown with the model named in "Interview vs story" and "AI vs robot arm".
+    expect(x.sample).not.toBe(1);
   }
 });
 
