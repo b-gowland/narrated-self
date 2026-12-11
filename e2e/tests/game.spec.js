@@ -32,6 +32,7 @@ test("a full set: each story starts clean, the reveal is right, the score adds u
   await expect(page.locator("#results")).toBeVisible();
   await expect(page.locator("#card")).toBeHidden();
   await expect(page.locator("#score")).toHaveText("2/5");
+  await expect(page.locator("#next-step a")).toHaveAttribute("href", "https://app.airiskpractice.org/");
   const tally = page.locator("#tally li");
   await expect(tally).toHaveCount(5);
   for (let k = 0; k < 5; k++) {
