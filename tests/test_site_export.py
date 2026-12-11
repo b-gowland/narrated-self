@@ -89,3 +89,15 @@ def test_static_page_does_not_announce_placeholder_text():
     html = (root / "site" / "index.html").read_text(encoding="utf-8")
     banner = html[html.index('<div class="demo-note" role="note">\n'):][:300]
     assert "placeholder" not in banner.lower()
+
+
+def test_site_refuses_to_be_framed():
+    # The page's security policy is a meta tag, where browsers ignore frame-ancestors,
+    # so the response headers must refuse framing (clickjacking of "Don't record my guesses").
+    root = Path(__file__).resolve().parents[1]
+    headers = (root / "site" / "_headers").read_text(encoding="utf-8")
+    every_page = headers.split("\n/*\n", 1)[1]
+    assert "Content-Security-Policy: frame-ancestors 'none'" in every_page
+    assert "X-Frame-Options: DENY" in every_page
+    for line in every_page.splitlines():
+        assert not line.lstrip().startswith("#") or not line.startswith(" "), "Cloudflare reads indented lines as headers"
