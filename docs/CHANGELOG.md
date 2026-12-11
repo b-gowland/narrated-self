@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-11 — A link to the scenarios on the results card
+- The results card now ends with one line linking to the free AI Risk Practice scenarios. Players who finish a round have a practical next step to try (owner, 11 Dec, after an outside review of how the sites link to each other). It is a plain link with no tracking tags; a browser test checks it.
+
 ## 2026-12-07 — Named stories left out of the quiz
 - An outside review (Gemini, 7 Dec) found that "Interview vs story" and "AI vs robot arm" show stories with the model named, and those same stories (sample 1 of S1 and S2) were in the quiz pool. A player could read a story there and then be asked to guess who wrote it.
 - **Fix:** the quiz now draws only samples 2 and 3 of S1 and S2, which no other view shows with a name. That leaves 12 stories per model in each round. A browser test checks it.
