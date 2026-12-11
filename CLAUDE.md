@@ -27,7 +27,7 @@ You are the **engineer**: API runners, logging, measures, quiz data, charts and 
 12. **Keep it low-maintenance:** no servers to look after, few dependencies, every task one command or a scheduled GitHub Action.
 
 ## Stack
-- Python 3.11+, `uv` for environments
+- Python 3.12+ (3.13 pinned in `.python-version`), `uv` for environments
 - Model access: OpenRouter (OpenAI-compatible client) by default; direct `anthropic`, `openai`, `google-genai` and xAI adapters kept as a backup
 - Data: JSONL for raw, CSV/JSON for derived
 - AI reading: `tns read` (`src/narrated_self/reading.py`, checklist in `reading/`), run by the "Read a round" workflow
