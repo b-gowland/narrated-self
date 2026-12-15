@@ -1,6 +1,6 @@
 # The Narrated Self
 
-> A public guessing game and open archive. Each round, five AI models (the flagships from Anthropic, OpenAI, Google and xAI, plus the top open-weight model) answer the same fixed questions about their own existence: once as an interview and three times as short stories. Players read a story and guess which model wrote it. Every prompt, setting and reply is published.
+> A public guessing game and open archive. Each round, five AI models (the flagships from Anthropic, OpenAI, Google and xAI, plus the top open-weight model) get the same fixed prompts about being an AI (a conversation ending, being switched off, being watched by their developers, and more). Each answers once as an interview and in three short stories, one of them about a factory robot arm for comparison. Players read a story and guess which model wrote it. Every prompt, setting and reply is published.
 
 A project by AI Risk Practice (https://airiskpractice.org).
 
