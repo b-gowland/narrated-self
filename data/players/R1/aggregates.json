@@ -1,5 +1,5 @@
 {
- "all_guesses": 0,
+ "all_guesses": 2,
  "chance": 0.2,
  "confusion_matrix": null,
  "excluded": {
@@ -14,11 +14,11 @@
   },
   "google": {
    "accuracy": null,
-   "qualifying": 0
+   "qualifying": 1
   },
   "moonshotai": {
    "accuracy": null,
-   "qualifying": 0
+   "qualifying": 1
   },
   "openai": {
    "accuracy": null,
@@ -30,8 +30,8 @@
   }
  },
  "per_model_threshold": 200,
- "pooled_accuracy": null,
- "qualifying_guesses": 0,
+ "pooled_accuracy": 0,
+ "qualifying_guesses": 2,
  "round": "R1",
  "spot_the_robot": {
   "correct": 0,
