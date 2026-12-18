@@ -1,13 +1,17 @@
 version: 2
 
 # Weekly version updates, grouped to keep PR noise down, plus the workflow
-# actions. Mirrors the other AI Risk Practice repos (ai-risk-kb,
-# ai-risk-training, ai-risk-baseline).
+# actions. Same set-up as ai-risk-training. The day is set so updates open on
+# Monday morning (Sydney) and are green in time for the Wednesday merge job
+# (dependabot-merge.yml). Without it they opened on Thursdays and waited six days.
 updates:
   - package-ecosystem: npm
     directory: /e2e
     schedule:
       interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Australia/Sydney
     groups:
       npm-minor-patch:
         update-types: [minor, patch]
@@ -16,6 +20,9 @@ updates:
     directory: /worker
     schedule:
       interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Australia/Sydney
     groups:
       npm-minor-patch:
         update-types: [minor, patch]
@@ -24,6 +31,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Australia/Sydney
     groups:
       python-minor-patch:
         update-types: [minor, patch]
@@ -32,6 +42,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Australia/Sydney
     groups:
       actions:
         patterns: ["*"]
